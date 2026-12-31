@@ -6,7 +6,7 @@
 
 The default is single-pass, high-quality VBR. You can set a target average bitrate for the whole track. The encoder detects transients in each channel, switches between long, transition and eight-short windows, selects shared ICS, CAC and TNS as needed, and omits fully silent elements. The companion [MacinDecode APAC Core](https://github.com/SakuzyPeng/MacinDecode-APAC-Core) decodes APAC and inspects its bitstream.
 
-**Version 0.3.0 is a release candidate. Blind listening tests are pending.** The [validation report](https://github.com/SakuzyPeng/MacinEncode-APAC-Core/blob/main/docs/results-v0.3.0.md), [command reference](https://github.com/SakuzyPeng/MacinEncode-APAC-Core/blob/main/docs/cli.md) and [library guide](https://github.com/SakuzyPeng/MacinEncode-APAC-Core/blob/main/docs/library.md) are in Chinese.
+**Blind listening for 0.3.0 covered six comparisons.** The listener could not distinguish 0.3.0 from 0.2.0. In both 7.1.4 trials, the listener felt the cello blended slightly better with the ensemble in the reference. The [validation report](https://github.com/SakuzyPeng/MacinEncode-APAC-Core/blob/main/docs/results-v0.3.0.md), [command reference](https://github.com/SakuzyPeng/MacinEncode-APAC-Core/blob/main/docs/cli.md) and [library guide](https://github.com/SakuzyPeng/MacinEncode-APAC-Core/blob/main/docs/library.md) are in Chinese.
 
 ## Contents
 
@@ -94,7 +94,7 @@ This example uses a 48 kHz 7.1.4 file with speaker metadata.
 - **`--preroll`** embeds the previous frame every 75 packets, deferring the refresh when the packet would be too large. If a deferred refresh is still pending at the end of the file, `output.preroll.pending` is `true`. The extra data counts toward the bitrate and adds no playback time. Preroll is off by default.
 - **`--fast-start`** places the index before the audio in M4A or MP4. Audio packets are written once and stay identical. Reserved space may increase the file size slightly. This option works independently of `--preroll`. CAF rejects it.
 
-The 0.2.0 recommendations still apply. For 48 kHz, start with `320k` for stereo or `2048k` for 7.1.4. See [measured recommendations](https://github.com/SakuzyPeng/MacinEncode-APAC-Core/blob/main/docs/cli.md#实测推荐码率) for other layouts.
+At 48 kHz, the measured starting points are `320k` for stereo, `512k` for 5.1 and `1536k` for 7.1.4. These rates passed both file and streaming checks on the recordings tested. They do not guarantee transparency. See [measured recommendations](https://github.com/SakuzyPeng/MacinEncode-APAC-Core/blob/main/docs/cli.md#实测推荐码率) for other layouts.
 
 ## Platform support
 
@@ -143,7 +143,7 @@ See the [library guide](https://github.com/SakuzyPeng/MacinEncode-APAC-Core/blob
 
 ## Validation
 
-The [0.3.0 candidate](https://github.com/SakuzyPeng/MacinEncode-APAC-Core/blob/main/docs/results-v0.3.0.md) achieved a median **1.888× speedup** over 0.2.0 in eight single-threaded, two-pass target bitrate tests on the same machine. In default VBR mode, 380 CAF files and 84 container combinations matched the 0.2.0 release byte for byte.
+The [0.3.0 release](https://github.com/SakuzyPeng/MacinEncode-APAC-Core/blob/main/docs/results-v0.3.0.md) achieved a median **1.888× speedup** over 0.2.0 in eight single-threaded, two-pass target bitrate tests on the same machine. In default VBR mode, 380 CAF files and 84 container combinations matched the 0.2.0 release byte for byte.
 
 Version 0.2.0 passed 380 high-quality measurements, 252 container and mode combinations, and readback of an MP4 larger than 4 GiB.
 Output was decoded with both mapac's independent decoder and Apple AudioToolbox. The [0.2.0 results](https://github.com/SakuzyPeng/MacinEncode-APAC-Core/blob/main/docs/results-v0.2.0.md)
@@ -159,7 +159,7 @@ See the [development guide](https://github.com/SakuzyPeng/MacinEncode-APAC-Core/
 | [Library guide](https://github.com/SakuzyPeng/MacinEncode-APAC-Core/blob/main/docs/library.md) | Rust APIs, encoding process, optional tools and containers |
 | [Development guide](https://github.com/SakuzyPeng/MacinEncode-APAC-Core/blob/main/docs/development.md) | Workspace, tests and local packaging |
 | [Qualification method](https://github.com/SakuzyPeng/MacinEncode-APAC-Core/blob/main/docs/qualification.md) | Objective acceptance rules, measurement scripts and commands |
-| [0.3.0 candidate results](https://github.com/SakuzyPeng/MacinEncode-APAC-Core/blob/main/docs/results-v0.3.0.md) | Matched bitrate comparisons, speed, fast start and cross-platform results |
+| [0.3.0 validation results](https://github.com/SakuzyPeng/MacinEncode-APAC-Core/blob/main/docs/results-v0.3.0.md) | Matched bitrate comparisons, listening, speed, fast start and cross-platform results |
 | [0.2.0 results](https://github.com/SakuzyPeng/MacinEncode-APAC-Core/blob/main/docs/results-v0.2.0.md) | Complete programmes, bitrate, containers and cross-platform results |
 | [0.1.0 results](https://github.com/SakuzyPeng/MacinEncode-APAC-Core/blob/main/docs/results.md) | The first version, with its original criteria |
 | [Third-party data](https://github.com/SakuzyPeng/MacinEncode-APAC-Core/blob/main/THIRD_PARTY.md) | Sources and licenses of the encoding constants |
