@@ -6,7 +6,7 @@
 
 The default is single-pass, high-quality VBR. You can set a target average bitrate for the whole track. The encoder detects transients in each channel, switches between long, transition and eight-short windows, selects shared ICS, CAC and TNS as needed, and omits fully silent elements. The companion [MacinDecode APAC Core](https://github.com/SakuzyPeng/MacinDecode-APAC-Core) decodes APAC and inspects its bitstream.
 
-**Blind listening for 0.3.0 covered six comparisons.** The listener could not distinguish 0.3.0 from 0.2.0. In both 7.1.4 trials, the listener felt the cello blended slightly better with the ensemble in the reference. The [validation report](https://github.com/SakuzyPeng/MacinEncode-APAC-Core/blob/main/docs/results-v0.3.0.md), [command reference](https://github.com/SakuzyPeng/MacinEncode-APAC-Core/blob/main/docs/cli.md) and [library guide](https://github.com/SakuzyPeng/MacinEncode-APAC-Core/blob/main/docs/library.md) are in Chinese.
+The [0.3.0 validation report](https://github.com/SakuzyPeng/MacinEncode-APAC-Core/blob/main/docs/results-v0.3.0.md), [command reference](https://github.com/SakuzyPeng/MacinEncode-APAC-Core/blob/main/docs/cli.md) and [library guide](https://github.com/SakuzyPeng/MacinEncode-APAC-Core/blob/main/docs/library.md) are in Chinese.
 
 ## Contents
 
@@ -159,7 +159,7 @@ See the [development guide](https://github.com/SakuzyPeng/MacinEncode-APAC-Core/
 | [Library guide](https://github.com/SakuzyPeng/MacinEncode-APAC-Core/blob/main/docs/library.md) | Rust APIs, encoding process, optional tools and containers |
 | [Development guide](https://github.com/SakuzyPeng/MacinEncode-APAC-Core/blob/main/docs/development.md) | Workspace, tests and local packaging |
 | [Qualification method](https://github.com/SakuzyPeng/MacinEncode-APAC-Core/blob/main/docs/qualification.md) | Objective acceptance rules, measurement scripts and commands |
-| [0.3.0 validation results](https://github.com/SakuzyPeng/MacinEncode-APAC-Core/blob/main/docs/results-v0.3.0.md) | Matched bitrate comparisons, listening, speed, fast start and cross-platform results |
+| [0.3.0 validation results](https://github.com/SakuzyPeng/MacinEncode-APAC-Core/blob/main/docs/results-v0.3.0.md) | Matched bitrate comparisons, speed, fast start and cross-platform results |
 | [0.2.0 results](https://github.com/SakuzyPeng/MacinEncode-APAC-Core/blob/main/docs/results-v0.2.0.md) | Complete programmes, bitrate, containers and cross-platform results |
 | [0.1.0 results](https://github.com/SakuzyPeng/MacinEncode-APAC-Core/blob/main/docs/results.md) | The first version, with its original criteria |
 | [Third-party data](https://github.com/SakuzyPeng/MacinEncode-APAC-Core/blob/main/THIRD_PARTY.md) | Sources and licenses of the encoding constants |

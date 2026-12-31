@@ -7,7 +7,7 @@
 默认以高音质 VBR 单遍编码，也可以指定整段平均码率。编码器逐声道检测瞬态，切换长窗、过渡窗和八短窗，自适应选择共享 ICS、CAC 和 TNS，并省略精确静音的元素。解码和码流检查由配套项目
 [MacinDecode APAC Core](https://github.com/SakuzyPeng/MacinDecode-APAC-Core) 提供。
 
-**0.3.0 已完成六组人工盲听。** 听者未分辨出 0.2.0 和 0.3.0 的差异。在两组 7.1.4 对照中，听者认为参考音频中的大提琴与其他声部融合得略好。[验收记录](docs/results-v0.3.0.md) · [命令行说明](docs/cli.md) · [Rust 库接口](docs/library.md)
+[0.3.0 验收记录](docs/results-v0.3.0.md) · [命令行说明](docs/cli.md) · [Rust 库接口](docs/library.md)
 
 ## 目录
 
@@ -160,7 +160,7 @@ fn main() -> std::io::Result<()> {
 | [库接口](docs/library.md) | Rust 接口、编码流程、可选工具和封装 |
 | [开发说明](docs/development.md) | 工作区、测试和本地打包 |
 | [复测方法](docs/qualification.md) | 客观验收规则、测量脚本和复现命令 |
-| [0.3.0 验收记录](docs/results-v0.3.0.md) | 同码率比较、盲听、速度、快速起播和跨平台结果 |
+| [0.3.0 验收记录](docs/results-v0.3.0.md) | 同码率比较、速度、快速起播和跨平台结果 |
 | [0.2.0 验收记录](docs/results-v0.2.0.md) | 完整节目、码率、封装和跨平台结果 |
 | [0.1.0 历史记录](docs/results.md) | 首个版本的原始口径 |
 | [第三方数据](THIRD_PARTY.md) | 编码常量的来源与许可 |
