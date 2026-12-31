@@ -1,0 +1,9 @@
+{
+  "primary_bps": {"2": [192000, 256000], "6": [512000, 768000], "12": [1024000, 1536000]},
+  "pair_tolerance": 0.001,
+  "core_improvement_db": 0.5,
+  "group_loss_db": 0.25,
+  "channel_loss_db": 2.0,
+  "p01_loss_db": 3.0,
+  "band_loss_db": 0.5
+}

@@ -1,0 +1,26 @@
+{
+  "profile": "discrete-sq-v1",
+  "decoder_absolute": 1e-6,
+  "decoder_relative": 1e-5,
+  "snr_db": {
+    "tone": 64.0,
+    "sweep": 50.0,
+    "noise": 45.0,
+    "pulse": 52.0,
+    "weak": 40.0,
+    "over": 64.0,
+    "transient": 45.0,
+    "program": 45.0
+  },
+  "near_silent_rms": 0.000001,
+  "peak_error": 0.015,
+  "over_peak_error": 0.005,
+  "block_frames": 1024,
+  "min_active_rms": 0.001,
+  "block_snr_db": 35.0,
+  "min_band_rms": 0.0001,
+  "min_band_energy_fraction": 0.0001,
+  "band_error_db": 0.5,
+  "pre_peak_dbfs": -62.0,
+  "early_peak_dbfs": -105.0
+}

@@ -1,0 +1,20 @@
+[package]
+name = "mapac-enc"
+description = "Encode multichannel PCM to discrete APAC audio in CAF, M4A or MP4"
+edition.workspace = true
+version.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+readme.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+macinencode-apac-io.workspace = true
+clap = {version="4.6", features=["derive"]}
+serde_json.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true

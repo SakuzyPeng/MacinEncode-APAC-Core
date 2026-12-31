@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>APAC · 同码率盲听</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#111516;color:#f0f1ea;font:16px/1.65 system-ui,sans-serif}
+main{width:min(690px,94%);margin:5vh auto}h1{font-size:1.75em;letter-spacing:.03em;margin:.25em 0}
+small,aside{color:#b6c0c0}aside{font-size:14px}header,.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+header{justify-content:space-between}section{border:1px solid #41494c;border-radius:14px;padding:20px;margin:20px 0}
+button,input,select,textarea{font:inherit;color:inherit}button,select,input[type=text],textarea{
+background:#242a2c;border:1px solid #465255;border-radius:8px;padding:8px 13px;min-width:0}
+button,select{cursor:pointer}button:hover{background:#344244}button.on,#play{background:#b2e9c1;color:#102c1d}
+button:disabled{opacity:.4}#switches button{flex:1;font-size:1.15em;height:64px}#tabs button{padding:5px 13px}
+input[type=range]{accent-color:#b2e9c1;min-width:100px}#pos{flex:1}#vol{width:105px}#time{font-variant-numeric:tabular-nums}
+label{display:block;margin:12px 0 4px}input[type=text],textarea{display:block;width:100%}textarea{resize:vertical}
+select{max-width:100%}#msg{color:#b2e9c1;white-space:pre-wrap}#save{margin-left:auto}
+</style>
+<main>
+<header><small>MACINENCODE　/　APAC 0.3.0</small><small id="count"></small></header>
+<h1>同码率盲听</h1>
+<aside>戴上耳机，关闭额外的空间音频处理。每组先听原音，再来回切换 A、B。留意起音前的杂音、齿音、声像和弱音尾段。多声道已用相同的双耳响应渲染。</aside>
+<section>
+<div class="row" id="tabs"></div>
+<h2 id="name"></h2>
+<div id="switches" class="row"><button>原音 R</button><button>A</button><button>B</button></div>
+<p class="row"><button id="play">播放</button><input id="pos" type="range" min="0" max="8" step=".01" value="0" aria-label="播放位置"><span id="time">0.0 s</span></p>
+<div class="row"><small>循环播放　·　空格暂停　·　按 R / A / B 切换</small><small style="margin-left:auto">音量</small><input id="vol" type="range" min="0" max="1" value=".35" step=".01" aria-label="试听音量"></div>
+<label for="rating">相对原音，哪一份有明显退化？</label>
+<select id="rating"><option value="">请选择</option><option>未听出明显退化</option><option>A 明显较差</option><option>B 明显较差</option><option>两者都有问题</option><option>无法判断</option></select>
+<label for="note">听感记录</label>
+<textarea id="note" rows="2" placeholder="如有问题，请写明时间和听到的现象。"></textarea>
+</section>
+<label for="device">本次使用的耳机或监听设备</label>
+<input type="text" id="device" placeholder="设备名称">
+<p class="row"><button id="prev">上一组</button><button id="next">下一组</button><button id="save">保存评分</button></p>
+<p id="msg" role="status"></p>
+<aside>音频和评分只在本地处理。请在关闭前保存评分，将生成的 JSON 文件交回后再揭盲。</aside>
+</main>
+<script>
+'use strict';
+const trials=__TRIALS__;
+const el=id=>document.getElementById(id);
+const buttons=[...el('switches').children];
+const answers=trials.map(({trial,channels,bps,token})=>({trial,channels,bps,token,rating:'',note:''}));
+const tabs=trials.map((t,j)=>{const b=document.createElement('button');b.onclick=()=>select(j);el('tabs').append(b);return b;});
+let index=0,selected=0,ctx,master,tracks=[],start=0,offset=0,seconds=0;
+function draw(){
+  el('count').textContent=answers.filter(a=>a.rating).length+' / '+trials.length+' 组已评分';
+  tabs.forEach((b,j)=>{b.textContent=(answers[j].rating?'✓ ':'')+(j+1); b.className=j===index?'on':'';});
+  buttons.forEach((b,j)=>{b.className=j===selected?'on':'';b.setAttribute('aria-pressed',String(j===selected));});
+  el('prev').disabled=index===0;el('next').disabled=index===trials.length-1;
+  el('play').textContent=tracks.length?'暂停':'播放';
+}
+function position(){return tracks.length?(Math.max(0,ctx.currentTime-start)+offset)%seconds:offset;}
+function stop(){
+  offset=position();
+  for(const t of tracks){t.source.stop();t.source.disconnect();t.gain.disconnect();}
+  tracks=[];draw();
+}
+function play(){
+  if(!ctx){ctx=new AudioContext({sampleRate:48000});master=ctx.createGain();master.connect(ctx.destination);}
+  ctx.resume();master.gain.value=Number(el('vol').value);
+  tracks=trials[index].audio.map((raw,i)=>{
+    const pcm=new Float32Array(Uint8Array.from(atob(raw),c=>c.charCodeAt(0)).buffer);
+    const buf=ctx.createBuffer(2,pcm.length/2,48000);
+    for(let c=0;c<2;c++){const x=buf.getChannelData(c);for(let j=0;j<x.length;j++)x[j]=pcm[j*2+c];}
+    const source=ctx.createBufferSource(),gain=ctx.createGain();
+    source.buffer=buf;source.loop=true;gain.gain.value=i===selected?1:0;
+    source.connect(gain).connect(master);return {source,gain};
+  });
+  start=ctx.currentTime+.025;tracks.forEach(t=>t.source.start(start,offset));draw();
+}
+function choose(i){
+  selected=i;
+  for(const [j,t] of tracks.entries()){t.gain.gain.setTargetAtTime(i===j?1:0,ctx.currentTime,.003);}
+  draw();
+}
+function select(i){
+  if(i<0||i>=trials.length)return;
+  stop();index=i;offset=0;selected=0;
+  const t=trials[i],layout=({2:'立体声',6:'5.1 双耳',12:'7.1.4 双耳'})[t.channels];
+  seconds=t.frames/48000;
+  el('pos').max=seconds;el('name').textContent=layout+'　'+(t.bps/1000)+' kbps';
+  el('rating').value=answers[i].rating;el('note').value=answers[i].note;draw();
+}
+el('play').onclick=()=>tracks.length?stop():play();
+el('pos').oninput=()=>{const resume=tracks.length;stop();offset=Number(el('pos').value)%seconds;if(resume)play();};
+el('vol').oninput=()=>{if(master)master.gain.value=Number(el('vol').value);};
+el('prev').onclick=()=>select(index-1); el('next').onclick=()=>select(index+1);
+buttons.forEach((b,j)=>b.onclick=()=>choose(j));
+el('rating').onchange=()=>{answers[index].rating=el('rating').value;draw();};
+el('note').oninput=()=>{answers[index].note=el('note').value;};
+document.addEventListener('keydown',e=>{
+  if(e.target.matches('input,textarea,select')||e.ctrlKey||e.metaKey||e.altKey)return;
+  if(e.key===' '){e.preventDefault();if(!e.repeat)el('play').click();}
+  const k=['r','a','b'].indexOf(e.key.toLowerCase());if(k>=0)choose(k);
+});
+setInterval(()=>{const t=position();el('pos').value=t;el('time').textContent=t.toFixed(1)+' s';},90);
+el('save').onclick=()=>{
+  const device=el('device').value.trim();
+  if(!device||answers.some(a=>!a.rating)){el('msg').textContent='请填好设备名称，并为每组选择听感。';return;}
+  const text=JSON.stringify({device,answers},null,2);
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'application/json'}));
+  a.download='apac-audition.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500);
+  el('msg').textContent='请将评分文件或以下内容交回。\n'+text;
+};
+select(0);
+</script>
+</html>
